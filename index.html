@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buda Bots — Custom Telegram & WhatsApp Bots for Business</title>
+<meta name="description" content="I build custom Telegram bots, WhatsApp automation and Python scripts for small businesses. Fast delivery, fixed price, real results.">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #13131c;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent: #22d3ee;
+    --accent-2: #a855f7;
+    --border: #27272a;
+    --card: #18181f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav { padding: 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,10,15,.85); backdrop-filter: blur(10px); z-index: 10; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: -.5px; }
+  .logo span { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links a { color: var(--muted); margin-left: 24px; font-size: 14px; }
+  .nav-links a:hover { color: var(--fg); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(34,211,238,.15), transparent 60%); pointer-events: none; }
+  .pill { display: inline-block; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .pill::before { content: '●'; color: #22c55e; margin-right: 6px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+  h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; margin-bottom: 24px; }
+  h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 auto 40px; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; border: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #000; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--fg); }
+  .demo-strip { margin-top: 60px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .demo-strip span { padding: 4px 10px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px; }
+
+  /* Section */
+  section { padding: 80px 0; }
+  .section-head { text-align: center; margin-bottom: 60px; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -1px; margin-bottom: 12px; }
+  .section-head p { color: var(--muted); max-width: 540px; margin: 0 auto; }
+
+  /* Services */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-icon { font-size: 28px; margin-bottom: 16px; }
+  .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .price { margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 14px; }
+
+  /* Demo */
+  .demo-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; text-align: center; }
+  .demo-box h3 { font-size: 24px; margin-bottom: 12px; }
+  .demo-box p { color: var(--muted); margin-bottom: 24px; }
+  .chat { max-width: 380px; margin: 0 auto; background: var(--bg-2); border-radius: 18px; padding: 20px; text-align: left; }
+  .msg { margin: 8px 0; padding: 10px 14px; border-radius: 14px; max-width: 80%; font-size: 14px; }
+  .msg-bot { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #000; margin-right: auto; }
+  .msg-user { background: var(--border); margin-left: auto; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .step { padding: 24px; border-left: 2px solid var(--accent); }
+  .step-num { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+  .step h4 { font-size: 17px; margin: 6px 0 8px; }
+  .step p { color: var(--muted); font-size: 14px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin: 0 10px; }
+  footer a:hover { color: var(--fg); }
+
+  @media (max-width: 600px) {
+    .nav-links a { margin-left: 14px; font-size: 13px; }
+    .hero { padding: 60px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo">Buda<span>Bots</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#demo">Demo</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="pill">Available for new projects — June 2026</div>
+    <h1>Custom bots that <span class="grad">work while you sleep.</span></h1>
+    <p class="lede">I build Telegram bots, WhatsApp automation and Python scripts for small businesses. Fixed price, fast delivery, code that you actually own.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://t.me/budabots_demo" target="_blank">▶ Try the live demo</a>
+      <a class="btn btn-ghost" href="#contact">→ Hire me</a>
+    </div>
+    <div class="demo-strip">
+      <span>⚡ 3–7 day delivery</span>
+      <span>💬 Telegram · WhatsApp · Discord</span>
+      <span>🇺🇸 🇧🇷 🇪🇸</span>
+      <span>💰 From $80</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I build</h2>
+      <p>Pick a service. Tell me your problem. Get a working bot in days, not months.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Telegram Bot — Custom</h3>
+        <p>Menus, buttons, user authentication, payment flows, scheduled alerts, multi-language, admin dashboard. Built with python-telegram-bot and deployed on Railway.</p>
+        <div class="price">From $150 · 3–7 days</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>WhatsApp Business Automation</h3>
+        <p>Auto-replies, FAQ bot, order tracking, lead capture, integration with your CRM or Google Sheets. Works with the official WhatsApp Business API.</p>
+        <div class="price">From $200 · 5–10 days</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Python Automation Scripts</h3>
+        <p>Web scraping, data entry, report generation, email sequences, spreadsheet sync, scheduled jobs. Any repetitive task you do more than twice a week.</p>
+        <div class="price">From $50 · 2–5 days</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Admin Dashboard (Streamlit)</h3>
+        <p>Internal web app to manage your bot, view users, edit content, see analytics. Login-protected. Mobile-friendly.</p>
+        <div class="price">From $120 · 4–7 days</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <h3>Monthly Maintenance</h3>
+        <p>Hosting, bug fixes, content updates, small feature additions. Cancel anytime. Priority response under 24h.</p>
+        <div class="price">From $80/month</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>White-label Bot Template</h3>
+        <p>Pre-built bot with menu, payments, user roles. You rebrand, configure, deploy. I walk you through it on a 30-min call.</p>
+        <div class="price">$60 one-time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Try it right now</h2>
+      <p>Open Telegram, click the button. Real bot, not a screenshot.</p>
+    </div>
+    <div class="demo-box">
+      <h3>📲 <a href="https://t.me/budabots_demo" target="_blank">@budabots_demo</a></h3>
+      <p>Send <code>/start</code> to see the bot in action. Try the menu, type a keyword, click a button. The same code runs for clients.</p>
+      <div class="chat">
+        <div class="msg msg-user">/start</div>
+        <div class="msg msg-bot">👋 Hey! I'm Buda Bots demo. Pick an option:</div>
+        <div class="msg msg-user">What can you do?</div>
+        <div class="msg msg-bot">I can: send alerts, take orders, handle support, talk to APIs. Tell me yours and I'll build it.</div>
+        <div class="msg msg-user">How much?</div>
+        <div class="msg msg-bot">Custom Telegram bot: from $150. Most projects land between $200–400. Reply with what you need and I'll quote in 24h.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>No surprises. No scope creep. Code you own at the end.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <h4>Discovery (free, 20 min)</h4>
+        <p>You tell me the problem, not the solution. I ask dumb questions. We agree on what's in scope.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <h4>Fixed-price quote</h4>
+        <p>You get a clear deliverable, timeline and price. 50% upfront, 50% on delivery. No hourly billing.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <h4>Build + daily updates</h4>
+        <p>I push code daily to a private GitHub repo. You see progress, request changes, test as we go.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <h4>Launch + handover</h4>
+        <p>Deployed, monitored, documented. You get the repo, the keys, a Loom walkthrough. Optional monthly maintenance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Let's build something</h2>
+      <p>Tell me what you need automated. I reply within 24h, even on weekends.</p>
+    </div>
+    <div class="cta-row" style="justify-content: center;">
+      <a class="btn btn-primary" href="https://t.me/flowfiji" target="_blank">💬 Message on Telegram</a>
+      <a class="btn btn-ghost" href="mailto:flowfiji@gmail.com">✉️ Email me</a>
+      <a class="btn btn-ghost" href="https://github.com/flowfiji" target="_blank">⌥ See my code</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Buda Bots · Built by the creator of <a href="https://t.me/oddbuda_bot" target="_blank">Odd Buda</a></p>
+    <p style="margin-top: 8px;">
+      <a href="https://github.com/flowfiji">GitHub</a>·
+      <a href="https://t.me/flowfiji">Telegram</a>·
+      <a href="https://fiverr.com/flowfiji">Fiverr</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
